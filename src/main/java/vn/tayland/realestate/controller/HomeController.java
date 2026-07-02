@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
+import vn.tayland.realestate.repository.HomeStatRepository;
 import vn.tayland.realestate.repository.NewsArticleRepository;
 import vn.tayland.realestate.repository.ProjectRepository;
 import vn.tayland.realestate.repository.PropertyRepository;
@@ -20,6 +22,9 @@ public class HomeController {
     @Autowired
     private NewsArticleRepository newsArticleRepository;
 
+    @Autowired
+    private HomeStatRepository homeStatRepository; // MỚI THÊM
+
     @GetMapping("/")
     public String index(Model model) {
         model.addAttribute("pageTitle", "Trang chủ");
@@ -35,6 +40,10 @@ public class HomeController {
         // 5 tin tức mới nhất
         model.addAttribute("newsList",
                 newsArticleRepository.findTop5ByOrderByPublishedAtDesc());
+
+        // MỚI THÊM — 4 số liệu ở dải băng trang chủ (620+, 12, 8 năm, 98%...), lấy từ DB
+        model.addAttribute("homeStats",
+                homeStatRepository.findAllByOrderBySortOrderAsc());
 
         return "index"; // -> templates/index.html
     }
