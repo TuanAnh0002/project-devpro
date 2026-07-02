@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title=${pageTitle})}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: header(active='ban')}"></div>
+
+<section class="promo-hero" id="promoHero">
+  <div class="promo-hero-bg active" id="bgLayerA" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=75');"></div>
+  <div class="promo-hero-bg" id="bgLayerB"></div>
+
+  <button class="promo-arrow left" id="promoPrev" aria-label="Ảnh trước">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="promo-arrow right" id="promoNext" aria-label="Ảnh sau">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="promo-badge promo-badge-left" id="badgeLeft">
+    <div class="badge-eyebrow">Dự án đang ưu đãi</div>
+    <div class="badge-name">SPLENDORA</div>
+  </div>
+  <div class="promo-badge promo-badge-right" id="badgeRight">
+    <div class="badge-eyebrow">Đối tác chiến lược</div>
+    <div class="badge-name">VINHOMES<br>SMART CITY</div>
+  </div>
+
+  <div class="promo-center">
+    <div class="search-card-dark">
+      <div class="search-tabs-dark">
+        <button class="active" type="button">Mua bán</button>
+        <button type="button">Cho thuê</button>
+        <button type="button">Dự án</button>
+      </div>
+      <form class="search-row-light" th:action="@{/nha-dat-ban}" method="get">
+        <input type="text" name="keyword" id="promoSearchInput" placeholder="Biệt thự Splendora dưới 15 tỷ">
+        <button type="submit">Tìm kiếm</button>
+      </form>
+    </div>
+
+    <div class="promo-stats" id="promoStats">
+      <div class="promo-stat">
+        <div class="ps-label">Chiết khấu tới</div>
+        <div class="ps-num">3<span>%</span></div>
+        <div class="ps-sub">GIÁ TRỊ HỢP ĐỒNG</div>
+      </div>
+      <div class="promo-stat">
+        <div class="ps-label">Hỗ trợ vay</div>
+        <div class="ps-num">70<span>%</span></div>
+        <div class="ps-sub">GIÁ TRỊ CĂN NHÀ</div>
+      </div>
+      <div class="promo-stat">
+        <div class="ps-label">Tặng gói nội thất</div>
+        <div class="ps-num">200</div>
+        <div class="ps-sub">TRIỆU ĐỒNG</div>
+      </div>
+      <div class="promo-stat">
+        <div class="ps-label">Ưu đãi</div>
+        <div class="ps-big">MỞ BÁN<br>ĐỢT 1</div>
+        <div class="ps-sub">THÁNG 7/2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="promo-dots">
+    <span class="dot active" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span>
+  </div>
+
+  <a class="promo-cta-float" th:href="@{/lien-he}">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8.1 13.7 10.3 15.9 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.7 15.4 19 15.6 20.3 15.6C20.9 15.6 21.4 16.1 21.4 16.7V20.3C21.4 20.9 20.9 21.4 20.3 21.4C10.7 21.4 2.6 13.3 2.6 3.7C2.6 3.1 3.1 2.6 3.7 2.6H7.3C7.9 2.6 8.4 3.1 8.4 3.7C8.4 5 8.6 6.3 9 7.5C9.1 7.9 9 8.3 8.7 8.6L6.6 10.8Z" fill="currentColor"/></svg>
+    Liên hệ ngay
+  </a>
+</section>
+
+<div class="stat-strip">
+  <div style="height:56px;"></div>
+  <div class="stat-row wrap" style="padding:0;">
+    <div class="stat-item"><div class="num">620+</div><div class="label">Tin đăng biệt thự / liền kề đang hoạt động</div></div>
+    <div class="stat-item"><div class="num">12</div><div class="label">Dự án hợp tác trực tiếp khu Tây Hà Nội</div></div>
+    <div class="stat-item"><div class="num">8 năm</div><div class="label">Kinh nghiệm môi giới tại địa bàn</div></div>
+    <div class="stat-item"><div class="num">98%</div><div class="label">Tin đăng có xác thực pháp lý</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ BẤT ĐỘNG SẢN THEO KHU VỰC (tĩnh, sửa tay khi có khu vực mới) ============ -->
+  <section>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Khu vực</div>
+        <h2>Bất động sản theo khu vực</h2>
+      </div>
+      <a class="section-link" th:href="@{/nha-dat-ban}">Xem toàn bộ bản đồ khu Tây →</a>
+    </div>
+    <div class="district-strip">
+      <div class="district-card">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=500&q=70" alt="">
+        <div class="district-label"><div class="dname">Nam Từ Liêm</div><div class="dcount">184 tin đăng</div></div>
+      </div>
+      <div class="district-card">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=500&q=70" alt="">
+        <div class="district-label"><div class="dname">Hoài Đức</div><div class="dcount">211 tin đăng</div></div>
+      </div>
+      <div class="district-card">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=500&q=70" alt="">
+        <div class="district-label"><div class="dname">Hà Đông</div><div class="dcount">96 tin đăng</div></div>
+      </div>
+      <div class="district-card">
+        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=500&q=70" alt="">
+        <div class="district-label"><div class="dname">Đan Phượng</div><div class="dcount">63 tin đăng</div></div>
+      </div>
+      <div class="district-card">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=500&q=70" alt="">
+        <div class="district-label"><div class="dname">Thạch Thất</div><div class="dcount">41 tin đăng</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIN NỔI BẬT — lặp từ ${newsList} ============ -->
+  <section style="padding-top:0;" th:if="${not #lists.isEmpty(newsList)}">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Cập nhật thị trường</div>
+        <h2>Tin nổi bật</h2>
+      </div>
+      <a class="section-link" th:href="@{/tin-tuc}">Xem thêm →</a>
+    </div>
+    <div class="news-grid">
+      <!--/* Tin đầu tiên làm tin nổi bật lớn bên trái */-->
+      <a class="news-feature" th:href="@{/tin-tuc/{slug}(slug=${newsList[0].slug})}" style="display:block;" id="newsFeature">
+        <img th:src="${newsList[0].imageUrl}" th:alt="${newsList[0].title}" id="newsFeatureImg" alt="">
+        <h3 id="newsFeatureTitle" th:text="${newsList[0].title}">Tiêu đề tin</h3>
+        <div class="news-feature-time">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span id="newsFeatureTime" th:text="${newsList[0].timeAgoText}">Vừa xong</span>
+        </div>
+      </a>
+      <!--/* Toàn bộ danh sách (kể cả tin đầu) làm cột phải, hover sẽ đổi ảnh/tiêu đề bên trái qua JS */-->
+      <div class="news-list" id="newsList">
+        <a th:each="n, iter : ${newsList}"
+           th:classappend="${iter.index == 0} ? 'active'"
+           class="news-row"
+           th:href="@{/tin-tuc/{slug}(slug=${n.slug})}"
+           th:attr="data-img=${n.imageUrl}, data-time=${n.timeAgoText}">
+          <h4 th:text="${n.title}">Tiêu đề tin</h4>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BẤT ĐỘNG SẢN DÀNH CHO BẠN — lặp từ ${featuredProperties} ============ -->
+  <section style="padding-top:20px;">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Tin đăng</div>
+        <h2>Bất động sản dành cho bạn</h2>
+      </div>
+      <div class="prop-filter-tabs" id="propFilterTabs">
+        <button class="prop-filter-btn active" data-filter="ban" type="button">Tin nhà đất bán mới nhất</button>
+        <span class="prop-filter-sep">|</span>
+        <button class="prop-filter-btn" data-filter="thue" type="button">Tin nhà đất cho thuê mới nhất</button>
+      </div>
+    </div>
+    <div class="prop-grid">
+      <div th:each="p : ${featuredProperties}" th:replace="~{fragments/property-card :: card(${p})}"></div>
+    </div>
+    <div class="more-wrap"><a class="btn-outline-wide" th:href="@{/nha-dat-ban}" style="display:inline-block; text-decoration:none;">Xem thêm tin đăng</a></div>
+  </section>
+
+</main>
+
+<!-- ============ DỰ ÁN NỔI BẬT — lặp từ ${featuredProjects} ============ -->
+<div class="project-band">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Dự án hợp tác</div>
+        <h2>Dự án bất động sản nổi bật</h2>
+      </div>
+      <a class="section-link" th:href="@{/du-an}">Xem tất cả dự án →</a>
+    </div>
+    <div class="project-grid">
+      <div th:each="pj : ${featuredProjects}" th:replace="~{fragments/project-card :: card(${pj})}"></div>
+    </div>
+  </div>
+</div>
+
+<section class="cta-band wrap">
+  <div class="eyebrow">Dành cho môi giới &amp; nhà đầu tư</div>
+  <h2>Bạn đang có sản phẩm biệt thự, liền kề khu Tây Hà Nội cần ký gửi?</h2>
+  <p>Đội ngũ TÂY LAND hỗ trợ thẩm định pháp lý, định giá và kết nối khách hàng trong vòng 48 giờ.</p>
+  <div class="cta-actions">
+    <a class="btn btn-clay" th:href="@{/ky-gui}" style="padding:14px 28px;">Ký gửi bất động sản</a>
+    <a class="btn btn-ghost" th:href="@{/lien-he}" style="padding:14px 28px;">Liên hệ tư vấn</a>
+  </div>
+</section>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/promo-hero.js}"></script>
+<script th:src="@{/js/property-interactions.js}"></script>
+
+</body>
+</html>

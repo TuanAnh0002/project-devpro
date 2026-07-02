@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/*
+  Fragment property-card — 1 thẻ tin đăng BĐS, dùng ở: trang chủ, trang danh sách,
+  khối "BĐS tương tự" trong trang chi tiết.
+
+  Tham số "p": đối tượng Property (xem entity/Property.java), cần các field:
+    imageUrl, tag, title, priceText, area, bedrooms, direction, district, city, slug
+
+  Cách dùng ở trang con (lặp danh sách):
+    <div class="prop-grid">
+      <div th:each="p : ${properties}" th:replace="~{fragments/property-card :: card(${p})}"></div>
+    </div>
+*/-->
+<div class="prop-card" th:fragment="card(p)">
+  <div class="prop-media">
+    <span class="prop-tag" th:if="${p.tag != null}" th:text="${p.tag}" style="position:absolute;">VIP</span>
+    <img th:src="${p.imageUrl}" th:alt="${p.title}"
+         src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=500&amp;q=75"
+         alt="Ảnh bất động sản">
+    <button class="prop-fav" data-save-btn aria-label="Lưu tin" type="button">♡</button>
+  </div>
+  <a th:href="@{/nha-dat-ban/{slug}(slug=${p.slug})}" style="display:block; text-decoration:none; color:inherit;">
+    <div class="prop-body">
+      <div class="prop-price" th:text="${p.priceText}">18,5 tỷ</div>
+      <div class="prop-title" th:text="${p.title}">Tiêu đề tin đăng</div>
+      <div class="prop-meta">
+        <span th:text="${p.area} + ' m²'">240 m²</span>
+        <span th:text="${p.bedrooms} + ' PN'">5 PN</span>
+        <span th:text="${p.direction}">Đông Nam</span>
+      </div>
+      <div class="prop-loc" th:text="'📍 ' + ${p.district} + ', ' + ${p.city}">📍 Nam Từ Liêm, Hà Nội</div>
+      <div class="prop-actions">
+        <button class="prop-btn-call" data-phone-btn th:attr="data-phone=${p.agentPhone}" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8.1 13.7 10.3 15.9 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.7 15.4 19 15.6 20.3 15.6C20.9 15.6 21.4 16.1 21.4 16.7V20.3C21.4 20.9 20.9 21.4 20.3 21.4C10.7 21.4 2.6 13.3 2.6 3.7C2.6 3.1 3.1 2.6 3.7 2.6H7.3C7.9 2.6 8.4 3.1 8.4 3.7C8.4 5 8.6 6.3 9 7.5C9.1 7.9 9 8.3 8.7 8.6L6.6 10.8Z" fill="currentColor"/></svg>
+          Hiện số
+        </button>
+      </div>
+    </div>
+  </a>
+</div>
+</body>
+</html>

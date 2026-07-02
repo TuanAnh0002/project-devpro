@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title=${pageTitle})}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: header(active='ban')}"></div>
+
+<main class="wrap">
+
+  <form class="listing-search-bar" th:action="@{/nha-dat-ban}" method="get">
+    <div class="listing-search-input">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="text" name="keyword" placeholder="Biệt thự Splendora 10 - 15 tỷ">
+      <button class="btn-search-clay" type="submit">Tìm kiếm</button>
+    </div>
+    <button class="btn-map" type="button" onclick="location.href='/nha-dat-ban/ban-do'">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 4L3 6.5V20L9 17.5M9 4L15 6.5M9 4V17.5M15 6.5L21 4V17.5L15 20M15 6.5V20M15 20L9 17.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      Xem bản đồ
+    </button>
+  </form>
+
+  <div class="filter-toolbar">
+    <button class="filter-toggle-btn" id="filterToggleBtn" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M7 12H17M10 18H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Lọc <span class="badge-count">2</span>
+    </button>
+    <label class="toolbar-toggle">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>
+      Tin xác thực
+      <span class="toggle-switch"><input type="checkbox"><span class="toggle-track"></span></span>
+    </label>
+
+    <div class="toolbar-item">
+      <button class="toolbar-btn has-value" data-dropdown="typeDropdown" id="typeDropdownBtn" type="button">Biệt thự, liền kề
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <div class="toolbar-dropdown-panel" id="typeDropdown">
+        <div class="dropdown-option-list">
+          <label class="filter-check"><input type="checkbox" checked data-label="Biệt thự"> Biệt thự</label>
+          <label class="filter-check"><input type="checkbox" checked data-label="Liền kề"> Liền kề</label>
+          <label class="filter-check"><input type="checkbox" data-label="Shophouse"> Shophouse</label>
+          <label class="filter-check"><input type="checkbox" data-label="Đất nền dự án"> Đất nền dự án</label>
+          <label class="filter-check"><input type="checkbox" data-label="Nhà mặt phố"> Nhà mặt phố</label>
+        </div>
+        <div class="dropdown-apply-row">
+          <button class="btn-clear" data-clear="typeDropdown" type="button">Bỏ chọn</button>
+          <button class="btn-ok" data-apply="typeDropdown" type="button">Áp dụng</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-item">
+      <button class="toolbar-btn" data-dropdown="priceDropdown" id="priceDropdownBtn" type="button">Khoảng giá
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <div class="toolbar-dropdown-panel" id="priceDropdown">
+        <div class="dropdown-option-list" data-select-group="price" data-target-btn="priceDropdownBtn" data-default-label="Khoảng giá">
+          <button class="dropdown-option" type="button">Dưới 5 tỷ</button>
+          <button class="dropdown-option" type="button">5 - 10 tỷ</button>
+          <button class="dropdown-option" type="button">10 - 15 tỷ</button>
+          <button class="dropdown-option" type="button">15 - 20 tỷ</button>
+          <button class="dropdown-option" type="button">20 - 30 tỷ</button>
+          <button class="dropdown-option" type="button">30 - 50 tỷ</button>
+          <button class="dropdown-option" type="button">Trên 50 tỷ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-item">
+      <button class="toolbar-btn" data-dropdown="areaDropdown" id="areaDropdownBtn" type="button">Diện tích
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <div class="toolbar-dropdown-panel" id="areaDropdown">
+        <div class="dropdown-option-list" data-select-group="area" data-target-btn="areaDropdownBtn" data-default-label="Diện tích">
+          <button class="dropdown-option" type="button">Dưới 100m²</button>
+          <button class="dropdown-option" type="button">100 - 150m²</button>
+          <button class="dropdown-option" type="button">150 - 200m²</button>
+          <button class="dropdown-option" type="button">200 - 300m²</button>
+          <button class="dropdown-option" type="button">300 - 500m²</button>
+          <button class="dropdown-option" type="button">Trên 500m²</button>
+        </div>
+      </div>
+    </div>
+
+    <label class="toolbar-toggle">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      Môi giới chuyên nghiệp
+      <span class="toggle-switch"><input type="checkbox"><span class="toggle-track"></span></span>
+    </label>
+  </div>
+
+  <div class="breadcrumb" style="padding-top:0;">
+    <a th:href="@{/}">Trang chủ</a>
+    <span class="sep">/</span>
+    <a th:href="@{/nha-dat-ban}">Nhà đất bán</a>
+    <span class="sep">/</span>
+    <span class="current">Biệt thự, liền kề trên toàn khu Tây</span>
+  </div>
+
+  <div class="location-chips-row">
+    <div class="location-chips" id="locationChips">
+      <a class="loc-chip" th:href="@{/nha-dat-ban(khuvuc='nam-tu-liem')}">Bán biệt thự Nam Từ Liêm</a>
+      <a class="loc-chip" th:href="@{/nha-dat-ban(khuvuc='hoai-duc')}">Bán biệt thự Hoài Đức</a>
+      <a class="loc-chip" th:href="@{/nha-dat-ban(khuvuc='ha-dong')}">Bán liền kề Hà Đông</a>
+      <a class="loc-chip" th:href="@{/nha-dat-ban(khuvuc='dan-phuong')}">Bán liền kề Đan Phượng</a>
+      <a class="loc-chip" th:href="@{/nha-dat-ban(khuvuc='thach-that')}">Bán biệt thự Thạch Thất</a>
+      <a class="loc-chip" th:href="@{/nha-dat-ban(loai='shophouse')}">Bán shophouse Tây Hà Nội</a>
+      <a class="loc-chip" th:href="@{/du-an/vinhomes-smart-city}">Bán biệt thự Vinhomes Smart City</a>
+      <a class="loc-chip" th:href="@{/du-an/splendora-an-khanh}">Bán liền kề Splendora</a>
+    </div>
+    <button class="chip-scroll-btn" id="chipScrollBtn" aria-label="Xem thêm khu vực" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <h1 style="font-size:28px; font-weight:500; color:var(--pine); margin-bottom:8px;" th:text="${pageTitle}">Mua bán biệt thự, liền kề Tây Hà Nội</h1>
+  <div class="listing-count" style="margin-bottom:22px;">Hiện có <b th:text="${totalResults}">184</b> bất động sản.</div>
+
+  <div class="alert-row">
+    <div class="alert-left">
+      <div class="alert-bell">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M18 16V11C18 7.7 15.8 5 12 5C8.2 5 6 7.7 6 11V16L4 18.5V19H20V18.5L18 16Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 21C10.3 21.6 11.1 22 12 22C12.9 22 13.7 21.6 14 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <span>Nhận email tin mới</span>
+      <span class="toggle-switch"><input type="checkbox"><span class="toggle-track"></span></span>
+    </div>
+    <div class="listing-tools">
+      <div class="toolbar-item">
+        <button class="sort-dropdown-btn" data-dropdown="sortDropdown" id="sortDropdownBtn" type="button">
+          <span id="sortDropdownLabel">Mặc định</span>
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="toolbar-dropdown-panel sort-dropdown-panel" id="sortDropdown" style="left:auto; right:0;">
+          <div class="dropdown-option-list" data-select-group="sort" data-target-btn="sortDropdownBtn" data-default-label="Mặc định">
+            <button class="dropdown-option active" type="button">Mặc định</button>
+            <button class="dropdown-option" type="button">Tin xác thực xếp trước <span class="tag-suggest">Khuyên dùng</span></button>
+            <button class="dropdown-option" type="button">Giá thấp đến cao</button>
+            <button class="dropdown-option" type="button">Giá cao đến thấp</button>
+            <button class="dropdown-option" type="button">Giá/m² thấp đến cao</button>
+            <button class="dropdown-option" type="button">Giá/m² cao đến thấp</button>
+            <button class="dropdown-option" type="button">Diện tích nhỏ đến lớn</button>
+            <button class="dropdown-option" type="button">Diện tích lớn đến nhỏ</button>
+          </div>
+        </div>
+      </div>
+      <div class="view-toggle">
+        <button class="active" aria-label="Xem dạng lưới" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <button aria-label="Xem dạng danh sách" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 6H21M3 12H21M3 18H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CARD VIP NỔI BẬT — tin đầu tiên trong danh sách ============ -->
+  <div class="vip-feature" th:if="${vipProperty != null}">
+    <a th:href="@{/nha-dat-ban/{slug}(slug=${vipProperty.slug})}" style="display:block;">
+      <div class="vip-gallery">
+        <div class="vip-main">
+          <span class="vip-badge-tag">VIP Kim Cương</span>
+          <img th:src="${vipProperty.imageUrl}" th:alt="${vipProperty.title}">
+        </div>
+        <div class="vip-side1"><img th:src="${vipProperty.imageUrl}" th:alt="${vipProperty.title}"></div>
+        <div class="vip-side2"><img th:src="${vipProperty.imageUrl}" th:alt="${vipProperty.title}"></div>
+        <div class="vip-side3">
+          <img th:src="${vipProperty.imageUrl}" th:alt="${vipProperty.title}">
+          <div class="vip-photo-count">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            32
+          </div>
+        </div>
+      </div>
+      <div class="vip-body">
+        <div class="vip-verified">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Xác thực
+        </div>
+        <div class="vip-title" th:text="${vipProperty.title}">Tiêu đề tin VIP</div>
+        <div class="vip-meta">
+          <span><b th:text="${vipProperty.priceText}">26,4 tỷ</b></span>
+          <span th:text="${vipProperty.area} + ' m²'">400 m²</span>
+          <span th:text="${vipProperty.bedrooms} + ' phòng ngủ'">6 phòng ngủ</span>
+          <span th:text="${vipProperty.direction}">Đông Nam</span>
+          <span th:text="'📍 ' + ${vipProperty.district} + ', ' + ${vipProperty.city}">📍 Hoài Đức, Hà Nội</span>
+        </div>
+      </div>
+    </a>
+    <div class="vip-body" style="padding-top:0;">
+      <div class="vip-actions">
+        <button class="vip-btn-save" data-save-btn type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 20.2C12 20.2 3.5 15.4 3.5 9.4C3.5 6.5 5.8 4.3 8.6 4.3C10.1 4.3 11.3 5 12 6.1C12.7 5 13.9 4.3 15.4 4.3C18.2 4.3 20.5 6.5 20.5 9.4C20.5 15.4 12 20.2 12 20.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Lưu tin
+        </button>
+        <button class="vip-btn-phone" data-phone-btn th:attr="data-phone=${vipProperty.agentPhone}" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8.1 13.7 10.3 15.9 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.7 15.4 19 15.6 20.3 15.6C20.9 15.6 21.4 16.1 21.4 16.7V20.3C21.4 20.9 20.9 21.4 20.3 21.4C10.7 21.4 2.6 13.3 2.6 3.7C2.6 3.1 3.1 2.6 3.7 2.6H7.3C7.9 2.6 8.4 3.1 8.4 3.7C8.4 5 8.6 6.3 9 7.5C9.1 7.9 9 8.3 8.7 8.6L6.6 10.8Z" fill="currentColor"/></svg>
+          Hiện số điện thoại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="listing-layout">
+
+    <div class="filter-sidebar-scrim" id="filterScrim"></div>
+    <aside class="filter-sidebar" id="filterSidebar">
+      <div class="filter-sidebar-head">
+        <h3>Bộ lọc tìm kiếm</h3>
+        <button class="filter-reset" type="button">Đặt lại</button>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">Loại hình</div>
+        <label class="filter-check"><input type="checkbox" checked> Biệt thự <span class="count">96</span></label>
+        <label class="filter-check"><input type="checkbox" checked> Liền kề <span class="count">88</span></label>
+        <label class="filter-check"><input type="checkbox"> Shophouse <span class="count">41</span></label>
+        <label class="filter-check"><input type="checkbox"> Đất nền dự án <span class="count">57</span></label>
+        <label class="filter-check"><input type="checkbox"> Nhà mặt phố <span class="count">23</span></label>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">Khu vực</div>
+        <label class="filter-check"><input type="checkbox"> Nam Từ Liêm <span class="count">184</span></label>
+        <label class="filter-check"><input type="checkbox"> Hoài Đức <span class="count">211</span></label>
+        <label class="filter-check"><input type="checkbox"> Hà Đông <span class="count">96</span></label>
+        <label class="filter-check"><input type="checkbox"> Đan Phượng <span class="count">63</span></label>
+        <label class="filter-check"><input type="checkbox"> Thạch Thất <span class="count">41</span></label>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">Mức giá</div>
+        <div class="chip-row">
+          <button class="chip" type="button">Dưới 5 tỷ</button>
+          <button class="chip active" type="button">5 - 10 tỷ</button>
+          <button class="chip" type="button">10 - 20 tỷ</button>
+          <button class="chip" type="button">Trên 20 tỷ</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">Diện tích</div>
+        <div class="chip-row">
+          <button class="chip" type="button">Dưới 100m²</button>
+          <button class="chip" type="button">100 - 200m²</button>
+          <button class="chip active" type="button">200 - 300m²</button>
+          <button class="chip" type="button">Trên 300m²</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">Số phòng ngủ</div>
+        <div class="chip-row">
+          <button class="chip" type="button">3 PN</button>
+          <button class="chip active" type="button">4 PN</button>
+          <button class="chip" type="button">5 PN</button>
+          <button class="chip" type="button">6+ PN</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">Pháp lý</div>
+        <label class="filter-check"><input type="checkbox"> Sổ đỏ chính chủ</label>
+        <label class="filter-check"><input type="checkbox"> Hợp đồng mua bán</label>
+      </div>
+      <button class="filter-apply-btn" id="filterApplyBtn" type="button">Áp dụng bộ lọc</button>
+    </aside>
+
+    <div class="listing-main">
+      <!-- ============ LƯỚI TIN ĐĂNG — lặp từ ${properties} ============ -->
+      <div class="listing-grid">
+        <div th:each="p : ${properties}" th:replace="~{fragments/property-card :: card(${p})}"></div>
+      </div>
+
+      <!-- ============ PHÂN TRANG ============ -->
+      <div class="pagination" th:if="${totalPages > 1}">
+        <a th:if="${currentPage > 0}" th:href="@{/nha-dat-ban(page=${currentPage - 1})}" aria-label="Trang trước">‹</a>
+        <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+          <span th:if="${i == currentPage}" class="current" th:text="${i + 1}">1</span>
+          <a th:unless="${i == currentPage}" th:href="@{/nha-dat-ban(page=${i})}" th:text="${i + 1}">2</a>
+        </th:block>
+        <a th:if="${currentPage < totalPages - 1}" th:href="@{/nha-dat-ban(page=${currentPage + 1})}" aria-label="Trang sau">›</a>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/listing-page.js}"></script>
+
+</body>
+</html>

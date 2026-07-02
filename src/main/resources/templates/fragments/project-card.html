@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/*
+  Fragment project-card — 1 thẻ dự án, dùng ở trang chủ (Dự án nổi bật)
+  và có thể dùng lại ở trang danh mục dự án sau này.
+
+  Tham số "pj": đối tượng Project, cần các field:
+    imageUrl, name, district, city, status (ví dụ "Đang mở bán" / "Đang cập nhật"),
+    priceFromText, scaleText, unitsForSaleText, slug
+*/-->
+<div class="project-card" th:fragment="card(pj)">
+  <div class="project-media">
+    <span class="project-status" th:classappend="${pj.statusOpen} ? 'open'" th:text="${pj.status}">Đang mở bán</span>
+    <img th:src="${pj.imageUrl}" th:alt="${pj.name}"
+         src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=700&amp;q=75"
+         alt="Ảnh dự án">
+  </div>
+  <a th:href="@{/du-an/{slug}(slug=${pj.slug})}" style="display:block; text-decoration:none; color:inherit;">
+    <div class="project-body">
+      <div class="project-name" th:text="${pj.name}">Tên dự án</div>
+      <div class="project-loc" th:text="${pj.district} + ', ' + ${pj.city}">Nam Từ Liêm, Hà Nội</div>
+      <div class="project-specs">
+        <div><b th:text="${pj.priceFromText}">82 triệu/m²</b>Giá từ</div>
+        <div><b th:text="${pj.scaleText}">280 ha</b>Quy mô</div>
+        <div><b th:text="${pj.unitsForSaleText}">26 căn</b>Đang bán</div>
+      </div>
+    </div>
+  </a>
+</div>
+</body>
+</html>

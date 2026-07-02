@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title=${pageTitle})}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: header(active='ban')}"></div>
+
+<main class="wrap" style="padding-top:20px;">
+
+  <!-- ============ GALLERY — ảnh property + gallery con (nếu có bảng property_image riêng,
+       thay property.imageUrl bằng th:each qua property.images) ============ -->
+  <div class="detail-hero-gallery" id="heroGallery">
+    <div class="gallery-badge gallery-badge-left">
+      <span class="gallery-badge-mark">TÂY LAND</span>
+    </div>
+    <div class="gallery-badge gallery-badge-right" th:if="${property.project != null}">
+      <span class="gallery-badge-mark" th:text="${property.project.name}">Tên dự án</span>
+    </div>
+    <button class="gallery-arrow prev" id="galleryPrev" aria-label="Ảnh trước" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <img id="heroImage" th:src="${property.imageUrl}" th:alt="${property.title}">
+    <button class="gallery-arrow next" id="galleryNext" aria-label="Ảnh sau" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="gallery-counter"><span id="galleryCounter">1</span> / <span id="galleryTotal">1</span></div>
+  </div>
+
+  <!--/*
+    TODO: khi có bảng property_image (1-n ảnh mỗi tin), thay khối dưới bằng:
+    <div class="gallery-thumbs" id="galleryThumbs">
+      <div class="gallery-thumb" th:each="img, iter : ${property.images}"
+           th:classappend="${iter.index == 0} ? 'active'" th:attr="data-full=${img.url}">
+        <img th:src="${img.url}" alt="">
+      </div>
+    </div>
+    Hiện tại demo dùng lại 1 ảnh property.imageUrl cho đủ 4 thumbnail.
+  */-->
+  <div class="gallery-thumbs" id="galleryThumbs">
+    <div class="gallery-thumb active" th:attr="data-full=${property.imageUrl}">
+      <img th:src="${property.imageUrl}" alt="">
+    </div>
+    <div class="gallery-thumb" th:attr="data-full=${property.imageUrl}">
+      <img th:src="${property.imageUrl}" alt="">
+    </div>
+    <div class="gallery-thumb" th:attr="data-full=${property.imageUrl}">
+      <img th:src="${property.imageUrl}" alt="">
+    </div>
+    <div class="gallery-thumb" th:attr="data-full=${property.imageUrl}">
+      <img th:src="${property.imageUrl}" alt="">
+    </div>
+  </div>
+
+  <div class="breadcrumb" style="padding-top:0;">
+    <a th:href="@{/nha-dat-ban}">Bán</a>
+    <span class="sep">/</span>
+    <a th:href="@{/nha-dat-ban}" th:text="${property.city}">Hà Nội</a>
+    <span class="sep">/</span>
+    <a th:href="@{/nha-dat-ban(khuvuc=${property.district})}" th:text="${property.district}">Nam Từ Liêm</a>
+    <span class="sep">/</span>
+    <span class="current" th:text="${property.title}">Tiêu đề tin</span>
+  </div>
+
+  <h1 class="detail-title" th:text="${property.title}">Tiêu đề tin đăng</h1>
+
+  <div class="detail-loc-line">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 19 15 19 10C19 6.1 15.9 3 12 3C8.1 3 5 6.1 5 10C5 15 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span th:text="${property.addressDetail} ?: (${property.district} + ', ' + ${property.city})">Địa chỉ chi tiết</span>
+  </div>
+
+  <div class="detail-stats-bar">
+    <div class="detail-stats-group">
+      <div>
+        <div class="detail-stat-label">Khoảng giá</div>
+        <div class="detail-stat-value" th:text="${property.priceText}">18,5 tỷ</div>
+      </div>
+      <div>
+        <div class="detail-stat-label">Diện tích</div>
+        <div class="detail-stat-value" th:text="${property.area} + ' m²'">240 m²</div>
+      </div>
+      <div>
+        <div class="detail-stat-label">Phòng ngủ</div>
+        <div class="detail-stat-value" th:text="${property.bedrooms} + ' PN'">5 PN</div>
+        <div class="detail-stat-sub" th:if="${property.bathrooms != null}" th:text="${property.bathrooms} + ' WC'">4 WC</div>
+      </div>
+    </div>
+    <div class="detail-icon-actions">
+      <button class="detail-icon-btn" aria-label="Chia sẻ" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 10.7L15.8 6.3M8.2 13.3L15.8 17.7" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <button class="detail-icon-btn" aria-label="Báo cáo tin sai" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2L22 20H2L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9V13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.5" r="0.8" fill="currentColor"/></svg>
+      </button>
+      <button class="detail-icon-btn" id="detailSaveBtn" data-save-btn aria-label="Lưu tin" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 20.2C12 20.2 3.5 15.4 3.5 9.4C3.5 6.5 5.8 4.3 8.6 4.3C10.1 4.3 11.3 5 12 6.1C12.7 5 13.9 4.3 15.4 4.3C18.2 4.3 20.5 6.5 20.5 9.4C20.5 15.4 12 20.2 12 20.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+
+      <!-- ============ ĐẶC ĐIỂM BẤT ĐỘNG SẢN ============ -->
+      <div class="detail-section">
+        <h2>Đặc điểm bất động sản</h2>
+        <div class="feature-grid">
+          <div class="feature-row">
+            <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V17M9 9.5C9 8.1 10.3 7 12 7C13.7 7 15 8.1 15 9.5C15 12 9 11.5 9 14C9 15.4 10.3 16.5 12 16.5C13.7 16.5 15 15.4 15 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <div class="feature-label">Khoảng giá</div>
+            <div class="feature-value" th:text="${property.priceText}">18,5 tỷ</div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L21 8V22H3V8L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 22V14H15V22" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <div class="feature-label">Hướng nhà</div>
+            <div class="feature-value" th:text="${property.direction}">Đông Nam</div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11H21" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <div class="feature-label">Diện tích</div>
+            <div class="feature-value" th:text="${property.area} + ' m²'">240 m²</div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 9H10M7 13H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div class="feature-label">Pháp lý</div>
+            <div class="feature-value" th:text="${property.legalStatus}">Sổ đỏ chính chủ</div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 18V10C3 8.9 3.9 8 5 8H12C13.1 8 14 8.9 14 10V18" stroke="currentColor" stroke-width="1.5"/><path d="M14 12H19C20.1 12 21 12.9 21 14V18" stroke="currentColor" stroke-width="1.5"/><path d="M2 18H22" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <div class="feature-label">Số phòng ngủ</div>
+            <div class="feature-value" th:text="${property.bedrooms} + ' phòng'">5 phòng</div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12H20M4 12V19H20V12M4 12L6 5H18L20 12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+            <div class="feature-label">Nội thất</div>
+            <div class="feature-value" th:text="${property.furniture}">Đầy đủ</div>
+          </div>
+          <div class="feature-row" style="border-bottom:none;">
+            <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 21V17H15V21" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <div class="feature-label">Số phòng tắm, vệ sinh</div>
+            <div class="feature-value" th:text="${property.bathrooms} + ' phòng'">4 phòng</div>
+          </div>
+          <div class="feature-row" style="border-bottom:none;">
+            <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3L14 9H20L15.5 13L17 20L12 16L7 20L8.5 13L4 9H10L12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+            <div class="feature-label">Số tầng</div>
+            <div class="feature-value" th:text="${property.floors} + ' tầng'">4 tầng</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ MÔ TẢ ============ -->
+      <div class="detail-section">
+        <h2>Thông tin mô tả</h2>
+        <div class="detail-desc" th:text="${property.description}">Nội dung mô tả tin đăng...</div>
+      </div>
+
+      <!-- ============ THÔNG TIN DỰ ÁN ============ -->
+      <div class="detail-section" th:if="${property.project != null}">
+        <div class="project-info-head">
+          <h2>Thông tin dự án</h2>
+          <a class="project-info-link" th:href="@{/du-an/{slug}(slug=${property.project.slug})}"
+             th:text="'Xem ' + ${property.project.unitsForSaleText} + ' tin đăng bán →'">Xem tin đăng bán →</a>
+        </div>
+        <a class="project-info-card" th:href="@{/du-an/{slug}(slug=${property.project.slug})}" style="text-decoration:none; color:inherit;">
+          <img th:src="${property.project.imageUrl}" th:alt="${property.project.name}">
+          <div>
+            <div class="project-info-card-name" th:text="${property.project.name}">Tên dự án</div>
+            <div class="project-info-card-meta">
+              <span th:text="'📍 ' + ${property.project.district} + ', ' + ${property.project.city}">📍 Khu vực</span>
+              <span th:text="${property.project.status}">Đang mở bán</span>
+              <span th:text="${property.project.unitsForSaleText} + ' đang bán'">0 căn đang bán</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- ============ BĐS TƯƠNG TỰ — lặp từ ${similarProperties} ============ -->
+      <div class="detail-section" th:if="${not #lists.isEmpty(similarProperties)}">
+        <h2>Bất động sản tương tự</h2>
+        <div class="prop-grid" style="grid-template-columns:repeat(4,1fr); gap:16px;">
+          <div th:each="sp : ${similarProperties}" th:replace="~{fragments/property-card :: card(${sp})}"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ CỘT PHẢI: MÔI GIỚI PHỤ TRÁCH ============ -->
+    <aside class="detail-side">
+      <div class="agent-card" th:if="${property.agent != null}">
+        <div class="agent-head">
+          <img class="agent-avatar" th:src="${property.agent.avatarUrl}" th:alt="${property.agent.fullName}">
+          <div>
+            <div class="agent-name">
+              <span th:text="${property.agent.fullName}">Tên môi giới</span>
+              <svg class="agent-badge" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z" fill="currentColor"/></svg>
+            </div>
+            <div style="font-size:12px; color:var(--ink-soft);" th:text="${property.agent.title}">Chuyên viên tư vấn TÂY LAND</div>
+          </div>
+        </div>
+        <div class="agent-stats">
+          <div>
+            <div class="agent-stat-num" th:text="${property.agent.yearsJoined} + ' năm'">5 năm</div>
+            <div class="agent-stat-label">Kinh nghiệm<br>khu Tây HN</div>
+          </div>
+          <div>
+            <!--/* TODO: đếm số tin agent đang có: propertyRepository.countByAgentIdAndStatus(...) */-->
+            <div class="agent-stat-num">42</div>
+            <div class="agent-stat-label">Tin đăng<br>đang có</div>
+          </div>
+        </div>
+        <a class="agent-profile-link" th:href="@{/danh-ba/moi-gioi/{id}(id=${property.agent.id})}">
+          Xem trang cá nhân
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="agent-btn-zalo" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#0068FF"/><path d="M7 15V9.5H10.3M7 12H9.8M13 9.5V15L16.5 9.5V15" stroke="white" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Chat qua Zalo
+        </button>
+        <button class="agent-btn-phone" id="agentPhoneBtn" data-phone-btn th:attr="data-phone=${property.agent.phone}" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8.1 13.7 10.3 15.9 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.7 15.4 19 15.6 20.3 15.6C20.9 15.6 21.4 16.1 21.4 16.7V20.3C21.4 20.9 20.9 21.4 20.3 21.4C10.7 21.4 2.6 13.3 2.6 3.7C2.6 3.1 3.1 2.6 3.7 2.6H7.3C7.9 2.6 8.4 3.1 8.4 3.7C8.4 5 8.6 6.3 9 7.5C9.1 7.9 9 8.3 8.7 8.6L6.6 10.8Z" fill="currentColor"/></svg>
+          <span th:text="${property.agent.phoneMasked} + ' · Hiện số'">0912 345 *** · Hiện số</span>
+        </button>
+      </div>
+
+      <div class="side-block">
+        <h3>Dự án khác trong khu vực</h3>
+        <ul>
+          <li><a th:href="@{/du-an/splendora-an-khanh}">Splendora An Khánh</a></li>
+          <li><a th:href="@{/du-an/nam-an-khanh}">Nam An Khánh</a></li>
+          <li><a th:href="@{/du-an/geleximco}">Geleximco</a></li>
+          <li><a th:href="@{/du-an/hado-charm-villas}">Hado Charm Villas</a></li>
+        </ul>
+      </div>
+
+      <div class="side-block utility">
+        <h3>Hỗ trợ tiện ích</h3>
+        <ul>
+          <li><a th:href="@{/tien-ich/phong-thuy}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 8.5L21 9L16 13.5L17.5 20L12 16.5L6.5 20L8 13.5L3 9L9.5 8.5L12 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Tư vấn phong thuỷ</a></li>
+          <li><a th:href="@{/tien-ich/chi-phi-lam-nha}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M3 21H21M5 21V7L12 3L19 7V21" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Dự tính chi phí làm nhà</a></li>
+          <li><a th:href="@{/tien-ich/lai-suat}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2V22M17 6.5C17 5 15 4 12 4C9 4 7 5.3 7 7C7 8.7 8.5 9.3 12 10C15.5 10.7 17 11.6 17 13.5C17 15.4 15 16.5 12 16.5C9 16.5 7 15.5 7 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> Tính lãi suất vay</a></li>
+          <li><a th:href="@{/tien-ich/quy-trinh}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M9 11L11 13L16 8M20 12C20 16.4 16.4 20 12 20C7.6 20 4 16.4 4 12C4 7.6 7.6 4 12 4C16.4 4 20 7.6 20 12Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Quy trình mua bán</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/detail-gallery.js}"></script>
+
+</body>
+</html>

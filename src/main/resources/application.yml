@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: tayland-realestate
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/tayland_realestate?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Ho_Chi_Minh
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      # update: tự tạo/cập nhật bảng theo entity, tiện lúc phát triển.
+      # Khi lên production nên đổi sang "validate" và quản lý schema bằng migration (Flyway/Liquibase).
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  thymeleaf:
+    cache: false   # tắt cache lúc dev để sửa template không cần restart
+
+server:
+  port: 9090

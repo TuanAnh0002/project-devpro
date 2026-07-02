@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/*
+  Fragment header — dùng chung cho mọi trang.
+  Tham số "active": "ban" | "thue" | "duan" | "tintuc" | "wiki" | "danhgia" | "danhba" | ""
+  Cách dùng ở trang con:
+    <div th:replace="~{fragments/header :: header(active='ban')}"></div>
+*/-->
+<header th:fragment="header(active)">
+  <div class="header-inner">
+    <a class="logo" th:href="@{/}">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <path d="M20 3 L37 16 V36 H23 V24 H17 V36 H3 V16 Z" fill="#1E3D32"/>
+        <path d="M20 3 L37 16 H31 L20 8 L9 16 H3 Z" fill="#B5592E"/>
+      </svg>
+      <div>
+        <div class="logo-word">TÂY LAND</div>
+        <div class="logo-sub">BIỆT THỰ · LIỀN KỀ · TÂY HÀ NỘI</div>
+      </div>
+    </a>
+    <nav>
+      <div class="nav-item" th:classappend="${active == 'ban'} ? 'active'">
+        <a th:href="@{/nha-dat-ban}">Nhà đất bán <svg class="caret" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="dropdown">
+          <a th:href="@{/nha-dat-ban(loai='biet-thu-lien-ke')}">Bán biệt thự, liền kề</a>
+          <a th:href="@{/nha-dat-ban(loai='shophouse')}">Bán shophouse, nhà phố thương mại</a>
+          <a th:href="@{/nha-dat-ban(loai='dat-nen-du-an')}">Bán đất nền dự án</a>
+          <a th:href="@{/nha-dat-ban(loai='nha-mat-pho')}">Bán nhà mặt phố</a>
+          <a th:href="@{/nha-dat-ban(loai='chung-cu')}">Bán chung cư, căn hộ</a>
+          <a th:href="@{/nha-dat-ban(loai='dat')}">Bán đất</a>
+        </div>
+      </div>
+      <div class="nav-item" th:classappend="${active == 'thue'} ? 'active'">
+        <a th:href="@{/nha-dat-cho-thue}">Nhà đất cho thuê <svg class="caret" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="dropdown">
+          <a th:href="@{/nha-dat-cho-thue(loai='biet-thu-lien-ke')}">Cho thuê biệt thự, liền kề</a>
+          <a th:href="@{/nha-dat-cho-thue(loai='shophouse')}">Cho thuê shophouse</a>
+          <a th:href="@{/nha-dat-cho-thue(loai='nha-rieng')}">Cho thuê nhà riêng</a>
+          <a th:href="@{/nha-dat-cho-thue(loai='van-phong')}">Cho thuê văn phòng</a>
+          <a th:href="@{/nha-dat-cho-thue(loai='mat-bang')}">Cho thuê mặt bằng kinh doanh</a>
+        </div>
+      </div>
+      <div class="nav-item" th:classappend="${active == 'duan'} ? 'active'">
+        <a th:href="@{/du-an}">Dự án <svg class="caret" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="dropdown">
+          <a th:href="@{/du-an/vinhomes-smart-city}">Vinhomes Smart City</a>
+          <a th:href="@{/du-an/splendora-an-khanh}">Splendora An Khánh</a>
+          <a th:href="@{/du-an/nam-an-khanh}">Nam An Khánh</a>
+          <a th:href="@{/du-an/geleximco}">Geleximco</a>
+          <a th:href="@{/du-an/hado-charm-villas}">Hado Charm Villas</a>
+          <a th:href="@{/du-an/wonder-park-dan-phuong}">Wonder Park Đan Phượng</a>
+        </div>
+      </div>
+      <a class="nav-item" th:classappend="${active == 'tintuc'} ? 'active'" th:href="@{/tin-tuc}" style="padding:24px 0;">Tin tức</a>
+      <div class="nav-item" th:classappend="${active == 'wiki'} ? 'active'">
+        <a th:href="@{/wiki}">Wiki BĐS <svg class="caret" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="dropdown">
+          <a th:href="@{/wiki/mua-bds}">Mua BĐS</a>
+          <a th:href="@{/wiki/ban-bds}">Bán BĐS</a>
+          <a th:href="@{/wiki/thue-bds}">Thuê BĐS</a>
+          <a th:href="@{/wiki/tai-chinh}">Tài chính BĐS</a>
+          <a th:href="@{/wiki/quy-hoach-phap-ly}">Quy hoạch - Pháp lý</a>
+          <a th:href="@{/wiki/noi-ngoai-that}">Nội - Ngoại thất</a>
+          <a th:href="@{/wiki/phong-tuc}">Phong tục</a>
+        </div>
+      </div>
+      <div class="nav-item" th:classappend="${active == 'danhgia'} ? 'active'">
+        <a th:href="@{/phan-tich-danh-gia}">Phân tích đánh giá <svg class="caret" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="dropdown">
+          <a th:href="@{/phan-tich-danh-gia/bieu-do-gia}">Biểu đồ giá theo khu vực</a>
+          <a th:href="@{/phan-tich-danh-gia/video}">Video đánh giá dự án</a>
+          <a th:href="@{/phan-tich-danh-gia/bao-cao-thi-truong}">Báo cáo thị trường</a>
+          <a th:href="@{/phan-tich-danh-gia/goc-nhin-chuyen-gia}">Góc nhìn chuyên gia</a>
+        </div>
+      </div>
+      <div class="nav-item" th:classappend="${active == 'danhba'} ? 'active'">
+        <a th:href="@{/danh-ba}">Danh bạ <svg class="caret" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="dropdown">
+          <a th:href="@{/danh-ba/moi-gioi}">Nhà môi giới</a>
+          <a th:href="@{/danh-ba/doanh-nghiep}">Doanh nghiệp</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="header-fav" th:href="@{/tin-da-luu}" aria-label="Tin đã lưu">
+        <svg viewBox="0 0 24 24" fill="none" width="21" height="21"><path d="M12 20.2C12 20.2 3.5 15.4 3.5 9.4C3.5 6.5 5.8 4.3 8.6 4.3C10.1 4.3 11.3 5 12 6.1C12.7 5 13.9 4.3 15.4 4.3C18.2 4.3 20.5 6.5 20.5 9.4C20.5 15.4 12 20.2 12 20.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </a>
+      <span class="header-divider"></span>
+
+      <!--/* Chưa đăng nhập */-->
+      <th:block th:if="${session.currentUser == null}">
+        <a class="header-link" th:href="@{/dang-nhap}">Đăng nhập</a>
+        <a class="header-link" th:href="@{/dang-ky}">Đăng ký</a>
+      </th:block>
+
+      <!--/* Đã đăng nhập — thay bằng tên user, trỏ tới dashboard môi giới */-->
+      <th:block th:if="${session.currentUser != null}">
+        <a class="header-link" th:href="@{/moi-gioi/dashboard}" th:text="${session.currentUser.fullName}">Tài khoản</a>
+      </th:block>
+
+      <a class="btn btn-clay" th:href="@{/moi-gioi/tin-dang/them-moi}">Đăng tin</a>
+    </div>
+  </div>
+</header>
+</body>
+</html>

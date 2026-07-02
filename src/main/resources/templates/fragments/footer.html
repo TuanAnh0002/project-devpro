@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/*
+  Fragment footer — dùng chung cho mọi trang.
+  Cách dùng ở trang con:
+    <div th:replace="~{fragments/footer :: footer}"></div>
+*/-->
+<footer th:fragment="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-word">TÂY LAND</div>
+        <p>Sàn giao dịch chuyên biệt thự, liền kề, shophouse khu vực Tây Hà Nội. Dữ liệu tin đăng được kiểm chứng bởi đội môi giới bản địa.</p>
+        <div class="footer-tel">0912 345 678</div>
+      </div>
+      <div>
+        <h5>Loại hình</h5>
+        <ul>
+          <li><a th:href="@{/nha-dat-ban(loai='biet-thu-lien-ke')}">Bán biệt thự, liền kề</a></li>
+          <li><a th:href="@{/nha-dat-ban(loai='shophouse')}">Bán shophouse</a></li>
+          <li><a th:href="@{/nha-dat-ban(loai='dat-nen-du-an')}">Bán đất nền dự án</a></li>
+          <li><a th:href="@{/nha-dat-cho-thue(loai='biet-thu-lien-ke')}">Cho thuê biệt thự</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Khu vực</h5>
+        <ul>
+          <li><a th:href="@{/nha-dat-ban(khuvuc='nam-tu-liem')}">Nam Từ Liêm</a></li>
+          <li><a th:href="@{/nha-dat-ban(khuvuc='hoai-duc')}">Hoài Đức</a></li>
+          <li><a th:href="@{/nha-dat-ban(khuvuc='ha-dong')}">Hà Đông</a></li>
+          <li><a th:href="@{/nha-dat-ban(khuvuc='dan-phuong')}">Đan Phượng</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Sàn giao dịch</h5>
+        <ul>
+          <li><a th:href="@{/ve-chung-toi}">Về chúng tôi</a></li>
+          <li><a th:href="@{/danh-ba/moi-gioi}">Đội ngũ môi giới</a></li>
+          <li><a th:href="@{/ky-gui}">Ký gửi BĐS</a></li>
+          <li><a th:href="@{/lien-he}">Liên hệ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span th:text="${#calendars.format(#calendars.createNow(),'yyyy')}">2026</span> TÂY LAND. Sàn giao dịch bất động sản khu vực Tây Hà Nội.</div>
+      <div>Xuân Phương, Nam Từ Liêm, Hà Nội</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
